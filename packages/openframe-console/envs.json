@@ -5,9 +5,9 @@
     "sha256_arm64": "485bac8a757480303c8738be914a529a9983ba50f0d4a26ae39566de90958dd2"
   },
   "stage": {
-    "version": "1.0.330",
-    "sha256_x64": "b164ab8c08f9014293242eb9b068b35f3cca4f3040f3ea524a66cb3c7863432d",
-    "sha256_arm64": "3dbc77a5681c23c0fd3450d9234bde0a1d656d98fff1dc752af7b9b754d5c839"
+    "version": "1.0.333",
+    "sha256_x64": "8bfee147447465510b6ec633eae08c959f9afa6439b1dfffe2ca33bbd25c4cf8",
+    "sha256_arm64": "485bac8a757480303c8738be914a529a9983ba50f0d4a26ae39566de90958dd2"
   },
   "prod": {
     "version": "1.0.330",
