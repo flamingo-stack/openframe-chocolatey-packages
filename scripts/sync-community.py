@@ -104,6 +104,11 @@ def pick(entries, wanted: str):
     # highest version, not newest published: a fix to an older line can be published after a newer release
     if wanted == "latest":
         return max(entries, key=lambda e: version_key(e["version"]))
+    if wanted.endswith(".x"):
+        line = [e for e in entries if e["version"].split(".")[0] == wanted[:-2]]
+        if line:
+            return max(line, key=lambda e: version_key(e["version"]))
+        raise SystemExit(f"no version in line {wanted}")
     for e in entries:
         if e["version"] == wanted:
             return e
