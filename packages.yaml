@@ -5,7 +5,7 @@ source: https://community.chocolatey.org/api/v2/
 
 packages:
   - id: chocolatey            # the CLI itself; agents bootstrap choco 2.x from OUR feed, never from community
-    version: latest
+    version: 2.7.5
   - id: googlechrome
     version: latest
   - id: 7zip

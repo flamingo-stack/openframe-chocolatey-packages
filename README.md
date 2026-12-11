@@ -69,3 +69,6 @@ Local run of the first three scripts: `python3 scripts/sync-community.py && pyth
    setups (the release assets' GitHub digests) per feed; openframe-saas-tenant `release-openframe-frontend.yml` commits
    that env's entry. An installed app then updates itself from the environment it signs in to. The `community` job
    doesn't push it yet: its first community.chocolatey.org version is submitted by hand.
+7. `chocolatey` is pinned to an exact version, never `latest`: the backend's install and upgrade scripts download that
+   version and check its sha256 (openframe-saas-tenant `openframe.package-managers.choco.{version,sha256}`), and the feed
+   keeps one version per package. Move both together.
