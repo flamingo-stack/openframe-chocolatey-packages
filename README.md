@@ -69,6 +69,5 @@ Local run of the first three scripts: `python3 scripts/sync-community.py && pyth
    setups (the release assets' GitHub digests) per feed; openframe-saas-tenant `release-openframe-frontend.yml` commits
    that env's entry. An installed app then updates itself from the environment it signs in to. The `community` job
    doesn't push it yet: its first community.chocolatey.org version is submitted by hand.
-7. `chocolatey` follows the latest 2.x (`version: 2.x`, the highest approved version of that major), never plain
-   `latest`: Chocolatey CLI 3.0 is a breaking release, so moving to it is a deliberate change. The backend takes the
-   version and sha256 for its install and upgrade scripts from this feed's `catalog.json`.
+7. The backend takes the `chocolatey` version and sha256 for its install and upgrade scripts from this feed's
+   `catalog.json`: while that entry is missing, no device gets Chocolatey installed or upgraded.
