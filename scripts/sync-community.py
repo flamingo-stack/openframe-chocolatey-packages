@@ -48,6 +48,8 @@ def read_packages_yaml(path: Path):
             pkgs.append(cur)
         elif cur and line.strip().startswith("version:"):
             cur["version"] = line.split(":", 1)[1].strip()
+        elif cur and line.strip().startswith("also:"):
+            cur["also"] = line.split(":", 1)[1].strip()
     return source, pkgs
 
 
@@ -71,14 +73,17 @@ def prop(entry, name):
     return (el.text or "").strip() if el is not None else ""
 
 
-def find_versions(source: str, pkg_id: str):
-    """All approved, non-prerelease versions of a package id, newest published first."""
+def find_versions(source: str, pkg_id: str, exempted: str = ""):
+    """All approved, non-prerelease versions of a package id, plus the exempted one asked for, newest published first."""
     url = f"{source}FindPackagesById()?id='{pkg_id}'&$orderby=Published%20desc"
     entries = []
     while url:
         root = ET.fromstring(get(url))
         for e in root.findall("a:entry", NS):
-            if prop(e, "IsApproved") == "true" and prop(e, "IsPrerelease") != "true":
+            approved = prop(e, "IsApproved") == "true"
+            if prop(e, "Version") == exempted and prop(e, "PackageStatus") == "Exempted":
+                approved = True
+            if approved and prop(e, "IsPrerelease") != "true":
                 entries.append({
                     "version": prop(e, "Version"),
                     "published": prop(e, "Published"),
@@ -201,6 +206,14 @@ def vendor_links(script: str):
     return urls, checksums, embedded
 
 
+def download(pkg_id: str, entry) -> bytes:
+    data = get(entry["download_url"], accept="application/octet-stream")
+    algo = entry["package_hash_algorithm"].lower()
+    if base64.b64encode(hashlib.new(algo, data).digest()).decode() != entry["package_hash"]:
+        raise SystemExit(f"{pkg_id} {entry['version']}: {algo} differs from the community PackageHash")
+    return link_only(pkg_id, data)
+
+
 def main():
     source, wanted = read_packages_yaml(ROOT / "packages.yaml")
     DOWNLOADS.mkdir(exist_ok=True)
@@ -213,11 +226,7 @@ def main():
             continue
         print(f"[{reason}] {pkg_id} {version}", file=sys.stderr)
         entry = pick(find_versions(source, pkg_id), version)
-        data = get(entry["download_url"], accept="application/octet-stream")
-        algo = entry["package_hash_algorithm"].lower()
-        if base64.b64encode(hashlib.new(algo, data).digest()).decode() != entry["package_hash"]:
-            raise SystemExit(f"{pkg_id} {entry['version']}: {algo} differs from the community PackageHash")
-        data = link_only(pkg_id, data)
+        data = download(pkg_id, entry)
         meta, script = nuspec_meta(data)
         fname = f"{meta['id']}.{meta['version']}.nupkg"
         (DOWNLOADS / fname).write_bytes(data)
@@ -244,6 +253,11 @@ def main():
         for d in meta["dependencies"]:
             queue.append((d["id"], range_to_version(d["range"]), f"dependency of {meta['id']}"))
         time.sleep(1)  # be polite to the community feed
+    for p in wanted:
+        if "also" in p:
+            entry = pick(find_versions(source, p["id"], p["also"]), p["also"])
+            print(f"[also, not in the catalog] {p['id']} {entry['version']}", file=sys.stderr)
+            (DOWNLOADS / f"{p['id']}.{entry['version']}.nupkg").write_bytes(download(p["id"], entry))
     catalog.sort(key=lambda r: r["id"].lower())
     CATALOG.write_text(json.dumps({"source": source, "generated": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "packages": catalog}, indent=2))
     print(f"{len(catalog)} packages → {DOWNLOADS}, catalog → {CATALOG}", file=sys.stderr)
