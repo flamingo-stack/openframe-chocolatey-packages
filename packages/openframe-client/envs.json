@@ -5,8 +5,8 @@
     "host": "qa.openframe.build"
   },
   "stage": {
-    "version": "1.7.185",
-    "sha256": "1f6d680ef1655c6146a9f081dcc3531736efe77a8e5925c004e713e05132c9a4",
+    "version": "1.7.201",
+    "sha256": "8a84d0e88395de20a08227ebf02b976ec9e5a402459ca31b98b7e764c70ea2ec",
     "host": "openframe.miami"
   },
   "prod": {
