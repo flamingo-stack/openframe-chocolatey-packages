@@ -10,8 +10,8 @@
     "sha256_arm64": "3a48cb0eb676efe8ffb644d878aa5d5b2ac3a99eb043c99fd44f836e9f8200b3"
   },
   "prod": {
-    "version": "1.0.423",
-    "sha256_x64": "0ffeb3e75d36ac7b08bfea7ed0d136a25e24c6e7cc103d1f65794506c3115bf8",
-    "sha256_arm64": "83a104c4acac0c192fae070bb89a89192d0acbfe05fd02b6fea9aae6a444476f"
+    "version": "1.0.429",
+    "sha256_x64": "351bb928d7d274f7a01e4262aa4b3d250e00a8c7b408dd90050eb8b97ac20b9c",
+    "sha256_arm64": "3a48cb0eb676efe8ffb644d878aa5d5b2ac3a99eb043c99fd44f836e9f8200b3"
   }
 }
