@@ -8,7 +8,7 @@
     <title>OpenFrame Console</title>
     <authors>Flamingo AI, Inc.</authors>
     <projectUrl>https://openframe.ai/</projectUrl>
-    <iconUrl>https://cdn.jsdelivr.net/gh/flamingo-stack/openframe-oss-frontend@main/apps/desktop/src-tauri/icons/128x128.png</iconUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/flamingo-stack/openframe-chocolatey-packages@6a06858df699212b44f27fbfc7077a1c34f22c20/icons/openframe.png</iconUrl>
     <copyright>Copyright © 2026 Flamingo AI, Inc.</copyright>
     <licenseUrl>https://github.com/flamingo-stack/openframe-oss-frontend/blob/main/LICENSE.md</licenseUrl>
     <requireLicenseAcceptance>true</requireLicenseAcceptance>
