@@ -1,0 +1,74 @@
+name: Submit to winget
+
+# =============================================================================
+# WORKFLOW CONFIGURATION
+# =============================================================================
+# 1) On main, submits an own package to microsoft/winget-pkgs when its prod version changes.
+# 2) On PRs that touch winget/, runs the tests and prints what the next submission would change.
+
+permissions:
+  contents: read
+
+on:
+  workflow_dispatch:   # submits the prod versions winget does not have yet
+  pull_request:
+    branches: [main]
+    paths:
+      - winget/**
+      - .github/workflows/winget.yml
+  push:
+    branches: [main]
+    paths:
+      - packages/*/envs.json
+
+# =============================================================================
+# JOBS
+# =============================================================================
+
+jobs:
+  checks:
+    name: Winget checks
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Test
+        run: python3 winget/test_submit.py
+
+      - name: Dry run
+        env:
+          WINGET_TOKEN: ${{ github.token }}   # read-only, for the API rate limit
+        run: |
+          python3 winget/submit.py openframe-client
+          python3 winget/submit.py openframe-console
+
+  submit:
+    name: "Submit: ${{ matrix.package }}"
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment: winget   # holds the winget account's token, main only
+    strategy:
+      fail-fast: false
+      matrix:
+        package: [openframe-client, openframe-console]
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main   # a re-run submits the prod version of today, not of the old push
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Submit the prod version
+        env:
+          BEFORE: ${{ github.event.before }}
+          PACKAGE: ${{ matrix.package }}
+          WINGET_TOKEN: ${{ secrets.WINGET_TOKEN }}
+        run: |
+          set -euo pipefail
+          prod() { git show "$1:packages/$PACKAGE/envs.json" | jq -c .prod; }
+          # Dev and stage promotions change the same file.
+          if [ -n "$BEFORE" ] && [ "$(prod "$BEFORE")" = "$(prod HEAD)" ]; then echo "prod is unchanged"; exit 0; fi
+          python3 winget/submit.py "$PACKAGE" --submit
