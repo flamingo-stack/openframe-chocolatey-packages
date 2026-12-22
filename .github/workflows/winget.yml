@@ -49,7 +49,7 @@ jobs:
     name: "Submit: ${{ matrix.package }}"
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    environment: winget   # holds the winget account's token, main only
+    environment: prod   # holds the winget account's token, main only
     # Two promotions seconds apart would submit one version twice; queue: max keeps every waiting run.
     concurrency:
       group: winget-${{ matrix.package }}

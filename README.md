@@ -51,7 +51,7 @@ A push to `main` that changes a package's prod entry in `envs.json` submits that
 [winget-pkgs](https://github.com/microsoft/winget-pkgs); Microsoft reviews and merges the pull request. A manual run
 submits the prod versions winget doesn't have yet. PRs that touch `winget/` run the tests and a dry run.
 
-- Environment `winget` (`main` only) holds `WINGET_TOKEN`: a classic `public_repo` token of the winget machine account.
+- Environment `prod` (`main` only) holds `WINGET_TOKEN`: a classic `public_repo` token of the winget machine account.
   The branches go to that account's `winget-pkgs` fork, whose `master` never needs a sync.
 - The job goes red when this version's pull request was closed without merging, or the previous version's isn't merged yet.
 - A name, link or description change is made in `winget/<package>/` and ships with the next version. The first version
