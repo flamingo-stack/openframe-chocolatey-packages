@@ -89,11 +89,14 @@ def main():
     winget_id = min(files, key=len).removesuffix(".yaml")
     base = "manifests/{}/{}".format(winget_id[0].lower(), winget_id.replace(".", "/"))
 
-    published = [d["name"] for d in api("GET", f"repos/{UPSTREAM}/contents/{base}")]
+    names = [d["name"] for d in api("GET", f"repos/{UPSTREAM}/contents/{base}")]
+    published = [n for n in names if re.fullmatch(r"\d+(\.\d+)*", n)]  # a sub-package is a folder here too
     last = max(published, key=lambda v: [int(x) for x in v.split(".")])
+    found = {n: api("GET", f"repos/{UPSTREAM}/contents/{base}/{last}/{n}", missing_ok=True) for n in files}  # None: a new file
+    olds = {n: base64.b64decode(f["content"]) if f else b"" for n, f in found.items()}
     for name, data in files.items():
-        old = base64.b64decode(api("GET", f"repos/{UPSTREAM}/contents/{base}/{last}/{name}")["content"])
-        if b"\r\n" in old:  # keep the line endings winget-pkgs has; ours are LF for yamllint
+        old = olds[name]
+        if b"\r\n" in (old or b"".join(olds.values())):  # keep the line endings winget-pkgs has; ours are LF for yamllint
             files[name] = data.replace(b"\n", b"\r\n")
         print("\n".join(difflib.unified_diff(old.decode().splitlines(), data.decode().splitlines(),
                                              f"{last}/{name}", f"{version}/{name}", lineterm="", n=0)))

@@ -20,7 +20,7 @@ def pull(state="open", merged=None, title=PREFIX + "1.7.200"):
 
 
 class Submit(unittest.TestCase):
-    def run_main(self, published=("1.7.99", "1.7.162"), ours=(), earlier=(), leftover=False, args=("--submit",)):
+    def run_main(self, published=("1.7.99", "1.7.162"), ours=(), earlier=(), leftover=False, args=("--submit",), new_file=None):
         self.writes, self.read, self.committed = [], [], []
 
         def api(method, path, body=None, missing_ok=False):
@@ -37,6 +37,9 @@ class Submit(unittest.TestCase):
                 return {"login": "bot"}
             if path.endswith("/OpenFrameClient"):
                 return [{"name": v} for v in published]
+            if new_file and path.endswith(new_file):
+                self.assertTrue(missing_ok)
+                return None
             if "/contents/" in path:
                 return {"content": base64.b64encode(b"old\r\n")}
             if "/pulls?" in path:
@@ -72,6 +75,18 @@ class Submit(unittest.TestCase):
             self.assertIn("/1.7.201/", f["path"])
             self.assertEqual(data.count(b"\n"), data.count(b"\r\n"))
         self.assertTrue(any("/1.7.162/" in p for p in self.read))  # newest by number, not by text
+
+    def test_a_file_winget_does_not_have_yet_is_submitted(self):
+        self.run_main(new_file="FlamingoAI.OpenFrameClient.locale.en-US.yaml")
+        self.assertEqual(len(self.committed), 3)
+        for f in self.committed:
+            data = base64.b64decode(f["contents"])
+            self.assertEqual(data.count(b"\n"), data.count(b"\r\n"))
+
+    def test_folders_that_are_not_versions_are_ignored(self):
+        self.run_main(published=("1.7.99", "1.7.162", "Beta", ".validation"))
+        self.assertTrue(self.submitted())
+        self.assertTrue(any("/1.7.162/" in p for p in self.read))
 
     def test_published_version_shows_a_template_change_and_is_not_submitted(self):
         self.run_main(published=("1.7.201",))
