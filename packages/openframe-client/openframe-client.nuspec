@@ -8,6 +8,7 @@
     <title>OpenFrame Client</title>
     <authors>Flamingo AI, Inc.</authors>
     <projectUrl>https://openframe.ai/</projectUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/flamingo-stack/openframe-chocolatey-packages@6a06858df699212b44f27fbfc7077a1c34f22c20/icons/openframe.png</iconUrl>
     <copyright>Copyright © 2026 Flamingo AI, Inc.</copyright>
     <licenseUrl>https://github.com/flamingo-stack/openframe-oss-lib/blob/main/LICENSE.md</licenseUrl>
     <requireLicenseAcceptance>true</requireLicenseAcceptance>
