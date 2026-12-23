@@ -1,8 +1,8 @@
 {
   "dev": {
-    "version": "1.0.452",
-    "sha256_x64": "37d3c6002e01336eaf6a204ed7034ac830882f4acfae25f2b97f3bcfeaa69c59",
-    "sha256_arm64": "d9f913fb0e94e16c88def8b9915ced89fcfba04fdbe4217ba8acacebd22b0ada"
+    "version": "1.0.453",
+    "sha256_x64": "5286a61f9e3a3d41f2d2350d4274ef0fdfe7b159e84ef5e92141fb8603078e3e",
+    "sha256_arm64": "f912dce3d91eadb50aa274fcf50d71c9210c2869ce4cb8da15dc272f7d13d2e8"
   },
   "stage": {
     "version": "1.0.451",
