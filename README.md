@@ -24,6 +24,8 @@ every 5 minutes and serves it through the platform Gateway, so a publish is live
 - `scripts/pack-own.py <env>`: packs `packages/*` as OPC zips (no `choco pack` on Linux) into `downloads/`, with the
   env's values from `packages/<id>/envs.json` filled in for `$key$` tokens.
 - `scripts/render-catalog.py`: `catalog.json` to `CATALOG.md` (payload, dependencies, vendor URLs, hashes).
+- `winget/`: `submit.py` and the winget manifests of our own packages, with `$key$` tokens filled from the same
+  `envs.json`.
 - `scripts/build-feed.sh <out_dir> <base_uri>`: Sleet feed from `downloads/`. `base_uri` is baked into every URL, so
   each env gets its own build.
 
@@ -42,6 +44,20 @@ only `refs/heads/main` of this repo write on the `choco/` managed folder. The bu
 is the rollback.
 
 Local run of the first three scripts: `python3 scripts/sync-community.py && python3 scripts/pack-own.py prod && python3 scripts/render-catalog.py`.
+
+## winget: `.github/workflows/winget.yml`
+
+A push to `main` that changes a package's prod entry in `envs.json` submits that version to
+[winget-pkgs](https://github.com/microsoft/winget-pkgs); Microsoft reviews and merges the pull request. A manual run
+submits the prod versions winget doesn't have yet. PRs that touch `winget/` run the tests and a dry run.
+
+- Environment `prod` (`main` only) holds `WINGET_TOKEN`: a classic `public_repo` token of the winget machine account.
+  The branches go to that account's `winget-pkgs` fork, whose `master` never needs a sync.
+- The job goes red when this version's pull request was closed without merging, or the previous version's isn't merged yet.
+- A name, link or description change is made in `winget/<package>/` and ships with the next version. The first version
+  of a new package is submitted by hand.
+- Local dry run: `python3 winget/submit.py openframe-client`. A rehearsal inside the fork:
+  `WINGET_REPO=<account>/winget-pkgs WINGET_TOKEN=... python3 winget/submit.py openframe-client --submit`.
 
 ## Notes
 
