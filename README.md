@@ -16,6 +16,8 @@ every 5 minutes and serves it through the platform Gateway, so a publish is live
 ## Layout
 
 - `packages.yaml`: curated community ids. Dependencies declared in each `.nuspec` are mirrored too.
+  `also: <version>` serves one more version of an id but keeps it out of `catalog.json`: the agent's upgrade from
+  Chocolatey 1.x goes through 1.4.0.
 - `packages/<id>/`: our own packages (nuspec + `tools/`): [`openframe-client`](packages/openframe-client) and
   [`openframe-console`](packages/openframe-console).
 - `scripts/sync-community.py`: highest approved, non-prerelease version of each id from the v2 OData API
