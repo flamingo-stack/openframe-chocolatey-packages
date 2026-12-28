@@ -10,8 +10,8 @@
     "host": "openframe.miami"
   },
   "prod": {
-    "version": "1.7.218",
-    "sha256": "f37259f5a585499d05d987bd7fce943b07fbae32aab906c6b1573426e489f10b",
+    "version": "1.7.235",
+    "sha256": "08d3eed9a695d5b1638027110efb44700ba518d10971ce0b653e2f6e570f4b94",
     "host": "openframe.ai"
   }
 }
