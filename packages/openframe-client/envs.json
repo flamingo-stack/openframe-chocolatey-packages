@@ -1,7 +1,7 @@
 {
   "dev": {
-    "version": "1.7.218",
-    "sha256": "f37259f5a585499d05d987bd7fce943b07fbae32aab906c6b1573426e489f10b",
+    "version": "1.7.231",
+    "sha256": "eb0cf715cc1791f6035963f32a6e8942bc0fbd11dd24f4769d53f1e9821567a3",
     "host": "qa.openframe.build"
   },
   "stage": {
