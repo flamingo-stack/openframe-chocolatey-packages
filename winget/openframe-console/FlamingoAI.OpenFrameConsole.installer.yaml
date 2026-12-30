@@ -1,0 +1,26 @@
+# yaml-language-server: $schema=https://aka.ms/winget-manifest.installer.1.28.0.schema.json
+
+PackageIdentifier: FlamingoAI.OpenFrameConsole
+PackageVersion: $version$
+InstallerType: nullsoft
+Scope: user
+UpgradeBehavior: install
+Protocols:
+- openframe-console
+ProductCode: OpenFrame Console
+ReleaseDate: $release_date$
+AppsAndFeaturesEntries:
+- DisplayName: OpenFrame Console
+  Publisher: Flamingo AI, Inc.
+  ProductCode: OpenFrame Console
+InstallationMetadata:
+  DefaultInstallLocation: '%LocalAppData%\OpenFrame Console'
+Installers:
+- Architecture: x64
+  InstallerUrl: https://github.com/flamingo-stack/openframe-oss-frontend/releases/download/$version$/OpenFrame-Console_$version$_x64-setup.exe
+  InstallerSha256: $sha256_x64$
+- Architecture: arm64
+  InstallerUrl: https://github.com/flamingo-stack/openframe-oss-frontend/releases/download/$version$/OpenFrame-Console_$version$_arm64-setup.exe
+  InstallerSha256: $sha256_arm64$
+ManifestType: installer
+ManifestVersion: 1.28.0

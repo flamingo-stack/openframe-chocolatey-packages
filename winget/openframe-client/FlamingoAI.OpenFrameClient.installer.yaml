@@ -1,0 +1,28 @@
+# Created using wingetcreate 1.12.13.0
+# yaml-language-server: $schema=https://aka.ms/winget-manifest.installer.1.28.0.schema.json
+
+PackageIdentifier: FlamingoAI.OpenFrameClient
+PackageVersion: $version$
+InstallerType: zip
+NestedInstallerType: exe
+NestedInstallerFiles:
+- RelativeFilePath: openframe-client.exe
+Scope: machine
+InstallModes:
+- silent
+InstallerSwitches:
+  Silent: install
+  SilentWithProgress: install
+UpgradeBehavior: deny
+ProductCode: com.openframe.client
+AppsAndFeaturesEntries:
+- DisplayName: OpenFrame Client
+  Publisher: Flamingo AI, Inc.
+  ProductCode: com.openframe.client
+ElevationRequirement: elevationRequired
+Installers:
+- Architecture: x64
+  InstallerUrl: https://openframe.ai/v0/api/assets/download?agent=client&platform=windows&version=$version$
+  InstallerSha256: $sha256$
+ManifestType: installer
+ManifestVersion: 1.28.0

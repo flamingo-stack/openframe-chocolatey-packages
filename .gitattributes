@@ -1,0 +1,2 @@
+# Templates stay LF on every checkout: submit.py restores the line endings winget-pkgs uses, so a CRLF checkout would double them.
+winget/**/*.yaml text eol=lf
