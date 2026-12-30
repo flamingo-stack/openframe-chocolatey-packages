@@ -6,6 +6,7 @@ source: https://community.chocolatey.org/api/v2/
 packages:
   - id: chocolatey            # the CLI itself; agents bootstrap choco 2.x from OUR feed, never from community
     version: latest
+    also: 1.4.0               # the step from 1.x to 2.x; served, but kept out of catalog.json, where the backend reads the target version
   - id: googlechrome
     version: latest
   - id: 7zip
